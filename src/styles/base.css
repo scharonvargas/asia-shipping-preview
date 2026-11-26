@@ -1,0 +1,215 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--navy-750);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100svh;
+  background: radial-gradient(120% 85% at 50% 0%, var(--navy-500) 0%, var(--navy-600) 28%, var(--navy-750) 60%, var(--indigo-950) 100%);
+  color: var(--white);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle fine architectural grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#gl-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+main,
+header,
+footer {
+  position: relative;
+}
+
+main,
+footer {
+  z-index: 2;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Typography helpers */
+.display-xl,
+.display-lg,
+.display-md {
+  font-family: var(--display);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.display-xl {
+  font-size: var(--fs-hero);
+}
+
+.display-lg {
+  font-size: var(--fs-4xl);
+}
+
+.display-md {
+  font-size: var(--fs-3xl);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral-400);
+}
+
+.eyebrow::before {
+  content: '[';
+  color: var(--coral-500);
+}
+
+.eyebrow::after {
+  content: ']';
+  color: var(--coral-500);
+}
+
+.accent {
+  color: var(--coral-500);
+}
+
+.body-copy {
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--white__80);
+}
+
+.mono-caption {
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white__65);
+}
+
+/* Split-line reveal animations */
+.reveal-line {
+  overflow: clip;
+  display: block;
+}
+
+.reveal-line > span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
